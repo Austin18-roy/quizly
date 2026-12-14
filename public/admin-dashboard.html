@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — QUIZLY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin-dashboard" class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface-container-low">
+
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 lg:hidden"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-2 pt-1 flex items-center justify-between">
+          <a href="admin-dashboard.html" class="inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">quiz</span>
+            </span>
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight">QUIZLY</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-secondary text-on-primary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button id="sidebar-close" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <a href="admin-dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-secondary text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin-categories.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </a>
+          <a href="admin-questions.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_center</span>
+            <span>Questions</span>
+          </a>
+          <a href="admin-users.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span>Registered Users</span>
+          </a>
+          <a href="admin-results.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Quiz Results</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-sm border-t border-outline-variant">
+          <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span>Public Site</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="sidebar-user-footer" class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="sidebar-user-initials" class="w-8 h-8 rounded-full bg-surface-secondary text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">--</div>
+          <div class="min-w-0">
+            <p id="sidebar-user-name" class="font-label text-label-md text-on-surface truncate">Loading...</p>
+            <p id="sidebar-user-email" class="font-body text-body-sm text-on-surface-variant truncate"></p>
+          </div>
+        </div>
+        <button id="sidebar-logout-btn" data-role="admin" type="button" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-open" type="button" aria-label="Open navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface">Admin Overview</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="admin-questions.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Manage Questions</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <section class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Platform Administration</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Monitor learner engagement, manage quiz categories, and curate the question bank.</p>
+        </section>
+
+        <!-- Admin KPI Cards -->
+        <section aria-label="Platform metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <article class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface-variant">Registered Students</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">group</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between">
+              <p id="admin-kpi-users" class="font-headline text-headline-lg text-on-surface tabular-nums">--</p>
+              <a href="admin-users.html" class="font-label text-label-md text-primary hover:text-primary-hover">View users</a>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface-variant">Quiz Categories</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">category</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between">
+              <p id="admin-kpi-categories" class="font-headline text-headline-lg text-on-surface tabular-nums">--</p>
+              <a href="admin-categories.html" class="font-label text-label-md text-primary hover:text-primary-hover">Manage</a>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface-variant">Question Bank</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">help_center</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between">
+              <p id="admin-kpi-questions" class="font-headline text-headline-lg text-on-surface tabular-nums">--</p>
+              <a href="admin-questions.html" class="font-label text-label-md text-primary hover:text-primary-hover">Edit bank</a>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface-variant">Total Submissions</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">assignment_turned_in</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between">
+              <p id="admin-kpi-attempts" class="font-headline text-headline-lg text-on-surface tabular-nums">--</p>
+              <a href="admin-results.html" class="font-label text-label-md text-primary hover:text-primary-hover">All results</a>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface-variant">Average Score</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">trending_up</span>
+              </span>
+            </header>
+            <p id="admin-kpi-avg" class="font-headline text-headline-lg text-on-surface tabular-nums">--</p>
+          </article>
+
+          <article class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-label text-label-md text-on-surface-variant">Overall Pass Rate</h2>
+              <span class="w-8 h-8 rounded bg-success-container text-success inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">verified</span>
+              </span>
+            </header>
+            <p id="admin-kpi-pass-rate" class="font-headline text-headline-lg text-success tabular-nums">--</p>
+          </article>
+        </section>
+
+        <!-- Recent Submissions -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">Recent Quiz Submissions</h2>
+            <a href="admin-results.html" class="font-label text-label-lg text-primary hover:text-primary-hover">View all submissions</a>
+          </div>
+          <div id="admin-recent-results"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>

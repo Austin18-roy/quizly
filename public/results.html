@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Results — QUIZLY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="results" class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface-container-low">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-2 pt-1 flex items-center justify-between">
+          <a href="index.html" class="inline-flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">quiz</span>
+            </span>
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight">QUIZLY</span>
+          </a>
+          <button id="sidebar-close" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="User navigation" class="flex flex-col gap-1">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="categories.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </a>
+          <a href="history.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-secondary text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">history</span>
+            <span>Quiz History</span>
+          </a>
+          <a href="leaderboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">leaderboard</span>
+            <span>Leaderboard</span>
+          </a>
+          <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div id="sidebar-user-footer" class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="sidebar-user-initials" class="w-8 h-8 rounded-full bg-surface-secondary text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">--</div>
+          <div class="min-w-0">
+            <p id="sidebar-user-name" class="font-label text-label-md text-on-surface truncate"></p>
+            <p id="sidebar-user-email" class="font-body text-body-sm text-on-surface-variant truncate"></p>
+          </div>
+        </div>
+        <button id="sidebar-logout-btn" type="button" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </button>
+      </div>
+
+      <div id="sidebar-guest-actions" hidden class="p-gutter-md border-t border-outline-variant flex flex-col gap-2">
+        <a href="login.html" class="w-full text-center py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Sign In</a>
+        <a href="register.html" class="w-full text-center py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-secondary font-label text-label-md">Create Account</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-open" type="button" aria-label="Open navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface">Quiz Results</span>
+        </div>
+        <a href="categories.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-primary-hover">
+          <span>All Categories</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-page-margin max-w-[1000px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Loading -->
+        <div id="results-loading" class="p-gutter-xl rounded-md bg-surface border border-outline-variant flex flex-col items-center gap-3">
+          <span class="quizly-spinner quizly-spinner-lg" aria-hidden="true"></span>
+          <p class="font-body text-body-md text-on-surface-variant">Loading score breakdown...</p>
+        </div>
+
+        <!-- Empty -->
+        <div id="results-empty" hidden class="p-gutter-xl rounded-md bg-surface border border-outline-variant flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-sm">fact_check</span>
+          </span>
+          <h1 class="font-title text-title-md text-on-surface">Result not found</h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md">We could not locate that quiz attempt. Start a new assessment or check your history.</p>
+          <a href="categories.html" class="mt-2 px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Browse Categories</a>
+        </div>
+
+        <!-- Content -->
+        <div id="results-content" hidden class="flex flex-col gap-gutter-xl">
+          <!-- Guest Notice -->
+          <div id="results-guest-banner" hidden class="p-gutter-md rounded-md bg-surface-secondary border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <p class="font-body text-body-md text-on-primary-container">You took this quiz as a guest. Create an account or sign in to track your history and rank on the leaderboard.</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="login.html" class="px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md">Login</a>
+              <a href="register.html" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Sign Up</a>
+            </div>
+          </div>
+
+          <!-- Score Summary Card -->
+          <section class="rounded-md bg-surface border border-outline-variant shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="mb-1">
+                  <span id="result-status-pill"></span>
+                </div>
+                <h1 id="result-category-title" class="font-headline text-headline-lg text-on-surface">Results</h1>
+                <p id="result-meta" class="font-body text-body-md text-on-surface-variant"></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <a id="result-retake-link" href="quiz.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+                  <span>Retake Quiz</span>
+                </a>
+                <a href="leaderboard.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">leaderboard</span>
+                  <span>Leaderboard</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                <p class="font-label text-label-md text-on-surface-variant">Final Score</p>
+                <p id="result-percentage" class="font-headline text-headline-lg text-primary tabular-nums mt-1">--%</p>
+              </div>
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                <p class="font-label text-label-md text-on-surface-variant">Correct Answers</p>
+                <p id="result-fraction" class="font-headline text-headline-sm text-on-surface tabular-nums mt-2">-- / --</p>
+              </div>
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                <p class="font-label text-label-md text-on-surface-variant">Time Taken</p>
+                <p id="result-duration" class="font-mono text-mono-lg text-on-surface tabular-nums mt-2">--:--</p>
+              </div>
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+                <p class="font-label text-label-md text-on-surface-variant">Passing Score</p>
+                <p id="result-pass-mark" class="font-mono text-mono-lg text-on-surface-variant tabular-nums mt-2">70%</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Question Review -->
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">Question-by-Question Review</h2>
+              <div class="flex items-center gap-2" role="group" aria-label="Filter reviewed questions">
+                <button type="button" data-review-filter="all" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+                <button type="button" data-review-filter="correct" class="px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md">Correct</button>
+                <button type="button" data-review-filter="incorrect" class="px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md">Incorrect</button>
+              </div>
+            </div>
+            <div id="results-review-list" class="flex flex-col gap-gutter-md"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

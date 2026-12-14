@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZLY — Challenge Your Knowledge. Discover Your Potential.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="landing" class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">quiz</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">QUIZLY</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="index.html" class="font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="categories.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Categories</a>
+          <a href="leaderboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Leaderboard</a>
+        </nav>
+
+        <div id="landing-auth-guest" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="login.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+          </a>
+          <a href="register.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+
+        <div id="landing-auth-user" hidden class="hidden md:flex items-center gap-gutter-sm">
+          <a href="dashboard.html" data-dash-link class="inline-flex items-center justify-center gap-2 px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+        </div>
+
+        <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-menu" hidden class="md:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="index.html" class="py-2 font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+        <a href="categories.html" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Categories</a>
+        <a href="leaderboard.html" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Leaderboard</a>
+        <div id="mobile-auth-guest" class="pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-sm">
+          <a href="login.html" class="flex-1 text-center py-2.5 rounded border border-outline-variant font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Login</a>
+          <a href="register.html" class="flex-1 text-center py-2.5 rounded bg-primary font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Sign Up</a>
+        </div>
+        <div id="mobile-auth-user" hidden class="pt-gutter-sm border-t border-outline-variant">
+          <a href="dashboard.html" data-dash-link class="block w-full text-center py-2.5 rounded bg-primary font-label text-label-lg text-on-primary">Go to Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="py-section md:py-20 quizly-hero-bg">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Challenge Your Knowledge. <span class="quizly-gradient-text">Discover Your Potential.</span>
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Practice with timed, topic-focused quizzes across software engineering, design, mathematics, and science. Track your accuracy and climb the leaderboard.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="quiz.html?category=web-fundamentals" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+              </a>
+              <a href="categories.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-secondary hover:border-primary/30 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Browse Categories</span>
+              </a>
+            </div>
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg text-on-surface-variant">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">30+ Curated Questions</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">timer</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">Instant Score Breakdown</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Product Preview Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-lg border border-outline-variant bg-surface-secondary p-gutter-lg md:p-gutter-xl">
+              <div class="rounded-md bg-surface border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-secondary text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Web Fundamentals</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">09:42</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                  Which HTTP status code indicates that a request succeeded and a new resource was created?
+                </p>
+                <div class="flex flex-col gap-2.5" id="hero-preview-options">
+                  <button type="button" data-preview-opt="a" class="w-full text-left px-gutter-md py-3 rounded border border-outline-variant bg-surface hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">200 OK</span>
+                  </button>
+                  <button type="button" data-preview-opt="b" class="w-full text-left px-gutter-md py-3 rounded border border-primary bg-surface-secondary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">201 Created</span>
+                    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                  </button>
+                  <button type="button" data-preview-opt="c" class="w-full text-left px-gutter-md py-3 rounded border border-outline-variant bg-surface hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">204 No Content</span>
+                  </button>
+                </div>
+                <p id="hero-preview-feedback" class="text-body-sm font-label text-success">Correct — 201 Created confirms a new resource was created.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Quiz Categories -->
+      <section id="categories" class="py-section bg-surface-secondary border-y border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Popular quiz categories</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Choose a subject to start a timed assessment right away.</p>
+            </div>
+            <a href="categories.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">
+              <span>View all categories</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div id="landing-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Populated dynamically with fallback below -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">code</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Beginner</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1">Web Fundamentals</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">Semantic HTML, responsive CSS grids, and core browser APIs.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums">5 Questions</span>
+                <a href="quiz.html?category=web-fundamentals" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-section bg-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-xl flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">How QUIZLY works</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Three focused steps from picking a topic to reviewing your score.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-headline-sm">category</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pick a category</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Filter by topic and difficulty level to match your current learning goal.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-headline-sm">fact_check</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Answer without distractions</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Navigate cleanly between questions with a live timer and clear progress indicator.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-headline-sm">leaderboard</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Review and rank</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">See your exact score breakdown, review every answer, and track your rank over time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-body-md">quiz</span>
+          </span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">QUIZLY</span>
+          <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Online Quiz System</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="categories.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Categories</a>
+          <a href="leaderboard.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Leaderboard</a>
+          <a href="dashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Dashboard</a>
+          <a href="admin-login.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Admin Portal</a>
+          <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">© 2026 QUIZLY</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="js/auth.js"></script>
+</body>
+</html>

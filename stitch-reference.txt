@@ -1,0 +1,1263 @@
+<!-- Landing Page -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZLY — Challenge Your Knowledge. Discover Your Potential.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7257E8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#593BCE',
+        'primary-container': '#F5F3FF',
+        'on-primary-container': '#30009B',
+        'secondary': '#605693',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6DEFF',
+        'on-secondary-container': '#1C104B',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-secondary': '#F5F3FF',
+        'surface-container-low': '#FAFAFA',
+        'surface-container': '#F4F4F5',
+        'surface-container-high': '#EAE7E7',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">quiz</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">QUIZLY</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#top" class="font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Categories</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Leaderboard</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-tertiary -->
+          <a href="#login" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+
+        <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-menu" hidden class="md:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#top" class="py-2 font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+        <a href="#categories" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Categories</a>
+        <a href="#how-it-works" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Leaderboard</a>
+        <div class="pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-sm">
+          <a href="#login" class="flex-1 text-center py-2.5 rounded border border-outline-variant font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Login</a>
+          <a href="#signup" class="flex-1 text-center py-2.5 rounded bg-primary font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="py-section md:py-20 bg-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Challenge Your Knowledge. Discover Your Potential.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Practice with timed, topic-focused quizzes across software engineering, design, mathematics, and science. Track your accuracy and climb the leaderboard.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="../quiz-interface/QuizInterface.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#categories" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-secondary hover:border-primary/30 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Browse Categories</span>
+              </a>
+            </div>
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg text-on-surface-variant">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">24+ Curated Quizzes</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">timer</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">Instant Score Breakdown</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Product Preview Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-lg border border-outline-variant bg-surface-secondary p-gutter-lg md:p-gutter-xl">
+              <div class="rounded-md bg-surface border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-secondary text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Web Fundamentals</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">09:42</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                  Which HTTP status code indicates that a request succeeded and a new resource was created?
+                </p>
+                <div class="flex flex-col gap-2.5" id="hero-preview-options">
+                  <button type="button" data-preview-opt="a" class="w-full text-left px-gutter-md py-3 rounded border border-outline-variant bg-surface hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">200 OK</span>
+                  </button>
+                  <button type="button" data-preview-opt="b" class="w-full text-left px-gutter-md py-3 rounded border border-primary bg-surface-secondary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">201 Created</span>
+                    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                  </button>
+                  <button type="button" data-preview-opt="c" class="w-full text-left px-gutter-md py-3 rounded border border-outline-variant bg-surface hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">204 No Content</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Quiz Categories -->
+      <section id="categories" class="py-section bg-surface-secondary border-y border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Popular quiz categories</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Choose a subject to start a timed assessment right away.</p>
+            </div>
+            <a href="../user-dashboard/UserDashboard.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">
+              <span>View all categories</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Category 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">code</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Beginner</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">Web Fundamentals</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Semantic HTML, responsive CSS grids, and core browser APIs.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">15 Questions</span>
+                <a href="../quiz-interface/QuizInterface.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Category 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">database</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Intermediate</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">SQL &amp; Data Modeling</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Relational schemas, query optimization, indexing, and joins.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">20 Questions</span>
+                <a href="../quiz-interface/QuizInterface.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Category 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">palette</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-secondary text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">All Levels</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">UI/UX Design Systems</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Typography hierarchy, WCAG contrast, and component tokens.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">12 Questions</span>
+                <a href="../quiz-interface/QuizInterface.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-section bg-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-xl flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">How QUIZLY works</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Three focused steps from picking a topic to reviewing your score.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-headline-sm">category</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pick a category</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Filter by topic and difficulty level to match your current learning goal.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-headline-sm">fact_check</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Answer without distractions</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Navigate cleanly between questions with a live timer and clear progress indicator.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-md border border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-headline-sm">leaderboard</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Review and rank</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">See your exact score breakdown, review every answer, and track your rank over time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-body-md">quiz</span>
+          </span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">QUIZLY</span>
+          <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Online Quiz System</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#categories" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Categories</a>
+          <a href="#how-it-works" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Leaderboard</a>
+          <a href="../user-dashboard/UserDashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Dashboard</a>
+          <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">© 2026 QUIZLY</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-nav-toggle');
+      var menu = document.getElementById('mobile-nav-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var previewButtons = document.querySelectorAll('[data-preview-opt]');
+      previewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          previewButtons.forEach(function (b) {
+            b.className = 'w-full text-left px-gutter-md py-3 rounded border border-outline-variant bg-surface hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+            var icon = b.querySelector('.material-symbols-outlined');
+            if (icon) icon.remove();
+            var label = b.querySelector('span');
+            if (label) label.className = 'font-body text-body-md text-on-surface';
+          });
+          btn.className = 'w-full text-left px-gutter-md py-3 rounded border border-primary bg-surface-secondary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+          var activeLabel = btn.querySelector('span');
+          if (activeLabel) activeLabel.className = 'font-label text-label-lg text-on-primary-container';
+          var check = document.createElement('span');
+          check.className = 'material-symbols-outlined text-primary text-title-md';
+          check.setAttribute('aria-hidden', 'true');
+          check.textContent = 'check_circle';
+          btn.appendChild(check);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- User Dashboard -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — QUIZLY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7257E8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#593BCE',
+        'primary-container': '#F5F3FF',
+        'on-primary-container': '#30009B',
+        'secondary': '#605693',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6DEFF',
+        'on-secondary-container': '#1C104B',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-secondary': '#F5F3FF',
+        'surface-container-low': '#FAFAFA',
+        'surface-container': '#F4F4F5',
+        'surface-container-high': '#EAE7E7',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 lg:hidden"></div>
+
+    <!-- Sidebar Navigation (User Shell) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="px-2 pt-1 flex items-center justify-between">
+          <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">quiz</span>
+            </span>
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">QUIZLY</span>
+          </a>
+          <button id="sidebar-close" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav -->
+        <nav aria-label="User navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-secondary text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#categories" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Quiz History</span>
+          </a>
+          <a href="#leaderboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">leaderboard</span>
+            <span>Leaderboard</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Footer -->
+      <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-surface-secondary text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">ER</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Elena Rostova</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">elena@quizly.io</p>
+          </div>
+        </div>
+        <a href="../landing-page/LandingPage.html" aria-label="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-open" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dashboard</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../quiz-interface/QuizInterface.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Quick Start Quiz</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Welcome Banner -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Welcome back, Elena</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pick up where you left off or start a new timed assessment.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-secondary text-on-primary-container font-label text-label-md self-start sm:self-auto" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">workspace_premium</span>
+            <span>Rank #4 Overall</span>
+          </span>
+        </section>
+
+        <!-- KPI Metrics -->
+        <section aria-label="Quiz performance summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Quizzes Attempted</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">assignment_turned_in</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18</p>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Across 5 categories</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Average Score</h2>
+              <span class="w-8 h-8 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">trending_up</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">84%</p>
+              <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">+4.2% this month</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Best Score</h2>
+              <span class="w-8 h-8 rounded bg-success-container text-success inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">emoji_events</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">96%</p>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Web Fundamentals</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Available Quiz Categories -->
+        <section id="categories" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Available quiz categories</h2>
+            <a href="#categories" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Browse all</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">code</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Beginner</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">Web Fundamentals</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Semantic HTML, CSS Grid, and DOM event handling.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">15 Questions</span>
+                <a href="../quiz-interface/QuizInterface.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">database</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Intermediate</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">SQL &amp; Data Modeling</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Joins, indexing strategies, and relational normalization.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">20 Questions</span>
+                <a href="../quiz-interface/QuizInterface.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-surface-secondary text-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-headline-sm">psychology</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Advanced</span>
+                </header>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">System Architecture</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Caching, distributed consensus, and API rate limiting.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">15 Questions</span>
+                <a href="../quiz-interface/QuizInterface.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Quiz</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent Quiz Activity -->
+        <section id="history" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent quiz activity</h2>
+            <a href="#history" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">View full history</a>
+          </div>
+
+          <div class="rounded-md bg-surface border border-outline-variant shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Category</th>
+                  <th class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date</th>
+                  <th class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Score</th>
+                  <th class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Status</th>
+                  <th class="py-3 px-gutter-md font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td class="py-3.5 px-gutter-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Web Fundamentals</td>
+                  <td class="py-3.5 px-gutter-md font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 12, 2026</td>
+                  <td class="py-3.5 px-gutter-md font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">96% (14/15)</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                      <span>Passed</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-md text-right">
+                    <a href="../quiz-interface/QuizInterface.html" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Review</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td class="py-3.5 px-gutter-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SQL &amp; Data Modeling</td>
+                  <td class="py-3.5 px-gutter-md font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 10, 2026</td>
+                  <td class="py-3.5 px-gutter-md font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">80% (16/20)</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                      <span>Passed</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-md text-right">
+                    <a href="../quiz-interface/QuizInterface.html" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Review</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td class="py-3.5 px-gutter-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">System Architecture</td>
+                  <td class="py-3.5 px-gutter-md font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 07, 2026</td>
+                  <td class="py-3.5 px-gutter-md font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">53% (8/15)</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">cancel</span>
+                      <span>Needs Review</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-gutter-md text-right">
+                    <a href="../quiz-interface/QuizInterface.html" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Retake</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open');
+      var closeBtn = document.getElementById('sidebar-close');
+
+      function openSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.removeAttribute('hidden');
+      }
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.setAttribute('hidden', '');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Quiz Interface -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Fundamentals Quiz — QUIZLY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7257E8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#593BCE',
+        'primary-container': '#F5F3FF',
+        'on-primary-container': '#30009B',
+        'secondary': '#605693',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6DEFF',
+        'on-secondary-container': '#1C104B',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-secondary': '#F5F3FF',
+        'surface-container-low': '#FAFAFA',
+        'surface-container': '#F4F4F5',
+        'surface-container-high': '#EAE7E7',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Distraction-Free Quiz Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1000px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../user-dashboard/UserDashboard.html" aria-label="Back to dashboard" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Web Fundamentals</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-surface-secondary text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Beginner</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Frontend Engineering</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- Timer -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-secondary border border-primary/20">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">timer</span>
+            <span id="quiz-timer" class="font-mono text-mono-md text-on-primary-container tabular-nums" data-design-text-token="mono-md">14:32</span>
+          </div>
+
+          <!-- Submit Quiz -->
+          <!-- COMPONENT: button-primary -->
+          <button id="open-submit-modal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Quiz</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1 bg-surface-container">
+        <div id="quiz-progress-bar" class="h-1 bg-primary transition-all duration-state-change ease-state-change" style="width: 40%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Focused Quiz Workspace -->
+    <main class="flex-1 max-w-[1000px] w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Question Card -->
+      <section aria-label="Current question" class="lg:col-span-8 rounded-md bg-surface border border-outline-variant shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="question-counter" class="font-label text-label-md text-primary" data-design-text-token="label-md">Question 2 of 5</span>
+          <span id="answered-status" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 of 5 answered</span>
+        </div>
+
+        <h2 id="question-text" class="font-headline text-headline-sm text-on-surface text-pretty" data-design-text-token="headline-sm">
+          Which CSS Grid property ensures that all cards in a row stretch to match the height of the tallest card?
+        </h2>
+
+        <!-- Multiple-Choice Options -->
+        <div id="options-list" role="radiogroup" aria-labelledby="question-text" class="flex flex-col gap-3">
+          <!-- Populated by script -->
+        </div>
+
+        <!-- Question Controls -->
+        <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="prev-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Previous</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Next</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Question Navigator Sidebar -->
+      <aside aria-label="Question navigation" class="lg:col-span-4 rounded-md bg-surface border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Question Navigator</h2>
+          <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md" id="nav-summary">2/5</span>
+        </div>
+
+        <div id="question-nav-grid" class="grid grid-cols-5 gap-2">
+          <!-- Populated by script -->
+        </div>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-primary inline-block"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Current question</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-surface-secondary border border-primary/40 inline-block"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-surface border border-outline-variant inline-block"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unanswered</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Submit Confirmation Modal -->
+    <div id="submit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-on-surface/40">
+      <div class="w-full max-w-md rounded-lg bg-surface border border-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-surface-secondary text-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">task_alt</span>
+            </span>
+            <div>
+              <h2 id="modal-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Submit quiz?</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">You cannot change your answers after submission.</p>
+            </div>
+          </div>
+          <button id="close-modal-x" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Questions answered</span>
+          <span id="modal-answered-count" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">2 of 5</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-submit-btn" type="button" class="px-gutter-md py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+            Review Answers
+          </button>
+          <a href="../user-dashboard/UserDashboard.html" id="confirm-submit-btn" class="px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            Confirm &amp; Submit
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var questions = [
+        {
+          text: 'Which HTML element is most appropriate for wrapping the primary navigation links of a web application?',
+          options: ['<section>', '<nav>', '<aside>', '<header>']
+        },
+        {
+          text: 'Which CSS Grid property ensures that all cards in a row stretch to match the height of the tallest card?',
+          options: ['align-items: stretch', 'justify-content: space-between', 'grid-auto-flow: dense', 'place-self: center']
+        },
+        {
+          text: 'What is the minimum WCAG AA contrast ratio required for standard body text against its background?',
+          options: ['2.5 : 1', '3.0 : 1', '4.5 : 1', '7.0 : 1']
+        },
+        {
+          text: 'Which HTTP method is idempotent and typically used to replace an existing resource completely?',
+          options: ['POST', 'PUT', 'PATCH', 'CONNECT']
+        },
+        {
+          text: 'In JavaScript, which method prevents an event from bubbling up to parent DOM elements?',
+          options: ['event.preventDefault()', 'event.stopPropagation()', 'event.cancelBubble()', 'event.returnValue()']
+        }
+      ];
+
+      var answers = { 0: 1, 1: 0 };
+      var currentIdx = 1;
+
+      var counterEl = document.getElementById('question-counter');
+      var statusEl = document.getElementById('answered-status');
+      var questionTextEl = document.getElementById('question-text');
+      var optionsListEl = document.getElementById('options-list');
+      var navGridEl = document.getElementById('question-nav-grid');
+      var navSummaryEl = document.getElementById('nav-summary');
+      var progressBarEl = document.getElementById('quiz-progress-bar');
+      var prevBtn = document.getElementById('prev-btn');
+      var nextBtn = document.getElementById('next-btn');
+
+      function render() {
+        var q = questions[currentIdx];
+        var answeredCount = Object.keys(answers).length;
+        counterEl.textContent = 'Question ' + (currentIdx + 1) + ' of ' + questions.length;
+        statusEl.textContent = answeredCount + ' of ' + questions.length + ' answered';
+        navSummaryEl.textContent = answeredCount + '/' + questions.length;
+        questionTextEl.textContent = q.text;
+        progressBarEl.style.width = (((currentIdx + 1) / questions.length) * 100) + '%';
+
+        prevBtn.disabled = currentIdx === 0;
+        var nextLabel = nextBtn.querySelector('span[data-design-text-token]');
+        if (nextLabel) {
+          nextLabel.textContent = currentIdx === questions.length - 1 ? 'Review Submit' : 'Next';
+        }
+
+        // Options
+        optionsListEl.innerHTML = '';
+        var letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (opt, idx) {
+          var isSelected = answers[currentIdx] === idx;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'w-full text-left p-gutter-md rounded border-2 border-primary bg-surface-secondary flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change'
+            : 'w-full text-left p-gutter-md rounded border border-outline-variant bg-surface hover:border-primary/50 hover:bg-surface-container-low flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change';
+
+          var left = document.createElement('div');
+          left.className = 'flex items-center gap-3 min-w-0';
+
+          var badge = document.createElement('span');
+          badge.className = isSelected
+            ? 'w-7 h-7 rounded bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-md shrink-0'
+            : 'w-7 h-7 rounded bg-surface-container text-on-surface-variant inline-flex items-center justify-center font-label text-label-md shrink-0';
+          badge.textContent = letters[idx];
+
+          var text = document.createElement('span');
+          text.className = isSelected
+            ? 'font-label text-label-lg text-on-primary-container'
+            : 'font-body text-body-md text-on-surface';
+          text.setAttribute('data-design-text-token', isSelected ? 'label-lg' : 'body-md');
+          text.textContent = opt;
+
+          left.appendChild(badge);
+          left.appendChild(text);
+          btn.appendChild(left);
+
+          if (isSelected) {
+            var icon = document.createElement('span');
+            icon.className = 'material-symbols-outlined text-primary text-title-md shrink-0';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = 'check_circle';
+            btn.appendChild(icon);
+          }
+
+          btn.addEventListener('click', function () {
+            answers[currentIdx] = idx;
+            render();
+          });
+          optionsListEl.appendChild(btn);
+        });
+
+        // Navigator pills
+        navGridEl.innerHTML = '';
+        questions.forEach(function (_, idx) {
+          var isCurrent = idx === currentIdx;
+          var isAnswered = answers.hasOwnProperty(idx);
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.textContent = String(idx + 1);
+          pill.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+          if (isCurrent) {
+            pill.className = 'h-9 rounded bg-primary text-on-primary font-label text-label-md tabular-nums';
+          } else if (isAnswered) {
+            pill.className = 'h-9 rounded bg-surface-secondary border border-primary/40 text-on-primary-container font-label text-label-md tabular-nums hover:border-primary';
+          } else {
+            pill.className = 'h-9 rounded bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md tabular-nums hover:border-primary/50';
+          }
+          pill.addEventListener('click', function () {
+            currentIdx = idx;
+            render();
+          });
+          navGridEl.appendChild(pill);
+        });
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIdx > 0) {
+          currentIdx -= 1;
+          render();
+        }
+      });
+
+      var modal = document.getElementById('submit-modal');
+      var openModalBtn = document.getElementById('open-submit-modal');
+      var closeModalX = document.getElementById('close-modal-x');
+      var cancelSubmitBtn = document.getElementById('cancel-submit-btn');
+      var modalAnsweredCount = document.getElementById('modal-answered-count');
+
+      function openModal() {
+        var answeredCount = Object.keys(answers).length;
+        modalAnsweredCount.textContent = answeredCount + ' of ' + questions.length;
+        modal.removeAttribute('hidden');
+      }
+      function closeModal() {
+        modal.setAttribute('hidden', '');
+      }
+
+      nextBtn.addEventListener('click', function () {
+        if (currentIdx < questions.length - 1) {
+          currentIdx += 1;
+          render();
+        } else {
+          openModal();
+        }
+      });
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalX.addEventListener('click', closeModal);
+      cancelSubmitBtn.addEventListener('click', closeModal);
+
+      // Countdown timer
+      var secondsLeft = 14 * 60 + 32;
+      var timerEl = document.getElementById('quiz-timer');
+      setInterval(function () {
+        if (secondsLeft <= 0) return;
+        secondsLeft -= 1;
+        var mins = Math.floor(secondsLeft / 60);
+        var secs = secondsLeft % 60;
+        timerEl.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }, 1000);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

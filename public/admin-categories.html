@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Management — QUIZLY Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin-categories" class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface-container-low">
+
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 lg:hidden"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-2 pt-1 flex items-center justify-between">
+          <a href="admin-dashboard.html" class="inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">quiz</span>
+            </span>
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight">QUIZLY</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-secondary text-on-primary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button id="sidebar-close" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <a href="admin-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin-categories.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-secondary text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </a>
+          <a href="admin-questions.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_center</span>
+            <span>Questions</span>
+          </a>
+          <a href="admin-users.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span>Registered Users</span>
+          </a>
+          <a href="admin-results.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Quiz Results</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-sm border-t border-outline-variant">
+          <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span>Public Site</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="sidebar-user-footer" class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="sidebar-user-initials" class="w-8 h-8 rounded-full bg-surface-secondary text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">AM</div>
+          <div class="min-w-0">
+            <p id="sidebar-user-name" class="font-label text-label-md text-on-surface truncate"></p>
+            <p id="sidebar-user-email" class="font-body text-body-sm text-on-surface-variant truncate"></p>
+          </div>
+        </div>
+        <button id="sidebar-logout-btn" data-role="admin" type="button" aria-label="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-open" type="button" aria-label="Open navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface">Category Management</span>
+        </div>
+        <button id="open-add-category-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>New Category</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-page-margin max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Quiz Categories</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Create, edit, or archive quiz topics and configure timer thresholds.</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="admin-cat-search" type="search" placeholder="Search categories..." aria-label="Search categories" class="input-field pl-10">
+          </div>
+        </div>
+
+        <div id="admin-categories-container"></div>
+      </main>
+    </div>
+
+    <!-- Add/Edit Category Modal -->
+    <div id="category-modal" hidden role="dialog" aria-modal="true" aria-labelledby="category-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-on-surface/40">
+      <div class="quizly-modal-panel w-full max-w-lg rounded-lg bg-surface border border-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 id="category-modal-title" class="font-headline text-headline-sm text-on-surface">New Category</h2>
+          <button id="close-cat-modal-x" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="category-form" novalidate class="flex flex-col gap-gutter-md">
+          <input id="cat-id" type="hidden">
+          <div data-form-error hidden role="alert" class="p-3 rounded bg-error-container border border-error/20 text-on-error-container flex items-start gap-2">
+            <span class="material-symbols-outlined text-error text-title-md shrink-0" aria-hidden="true">error</span>
+            <span data-form-error-text class="font-body text-body-md"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="form-group flex flex-col">
+              <label for="cat-name" class="font-label text-label-md text-on-surface mb-1">Category name</label>
+              <input id="cat-name" type="text" required placeholder="e.g. Cloud Security" class="input-field">
+            </div>
+            <div class="form-group flex flex-col">
+              <label for="cat-subtitle" class="font-label text-label-md text-on-surface mb-1">Track / Subtitle</label>
+              <input id="cat-subtitle" type="text" placeholder="e.g. Infrastructure" class="input-field">
+            </div>
+          </div>
+
+          <div class="form-group flex flex-col">
+            <label for="cat-description" class="font-label text-label-md text-on-surface mb-1">Description</label>
+            <textarea id="cat-description" rows="2" required placeholder="Brief summary of topics covered..." class="input-field"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="form-group flex flex-col col-span-2 sm:col-span-2">
+              <label for="cat-difficulty" class="font-label text-label-md text-on-surface mb-1">Difficulty</label>
+              <select id="cat-difficulty" class="input-field">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="All Levels">All Levels</option>
+              </select>
+            </div>
+            <div class="form-group flex flex-col">
+              <label for="cat-time" class="font-label text-label-md text-on-surface mb-1">Minutes</label>
+              <input id="cat-time" type="number" min="1" max="180" value="15" class="input-field">
+            </div>
+            <div class="form-group flex flex-col">
+              <label for="cat-pass" class="font-label text-label-md text-on-surface mb-1">Pass %</label>
+              <input id="cat-pass" type="number" min="10" max="100" value="70" class="input-field">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center">
+            <div class="form-group flex flex-col">
+              <label for="cat-icon" class="font-label text-label-md text-on-surface mb-1">Icon</label>
+              <select id="cat-icon" class="input-field">
+                <option value="code">Code</option>
+                <option value="database">Database</option>
+                <option value="psychology">Architecture</option>
+                <option value="palette">Design</option>
+                <option value="terminal">Terminal</option>
+                <option value="account_tree">Algorithms</option>
+                <option value="quiz">Quiz</option>
+              </select>
+            </div>
+            <label class="inline-flex items-center gap-2.5 pt-4 cursor-pointer">
+              <input id="cat-active" type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-label text-label-md text-on-surface">Visible to learners</span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline-variant">
+            <button id="cancel-cat-btn" type="button" class="px-gutter-md py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-label text-label-lg">Cancel</button>
+            <button id="save-category-btn" type="submit" class="inline-flex items-center gap-2 px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              <span>Save Category</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-on-surface/40">
+      <div class="quizly-modal-panel w-full max-w-md rounded-lg bg-surface border border-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <h2 id="delete-modal-title" class="font-headline text-headline-sm text-on-surface">Delete category?</h2>
+          <button id="close-delete-x" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="delete-modal-message" class="font-body text-body-md text-on-surface-variant"></p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button id="cancel-delete-btn" type="button" class="px-gutter-md py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-label text-label-lg">Cancel</button>
+          <button id="confirm-delete-btn" type="button" class="inline-flex items-center gap-2 px-gutter-lg py-2 rounded bg-error text-on-error hover:opacity-90 font-label text-label-lg">
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
