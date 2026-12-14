@@ -2,6 +2,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 const { connectDB } = require('./config/db');
 
 const authRoutes = require('./routes/auth');
@@ -26,7 +27,20 @@ function createApp() {
 
   // Health check
   app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', service: 'QUIZLY API' });
+    res.json({ status: 'ok', service: 'QUIZLY API', dbState: mongoose.connection.readyState });
+  });
+
+  // Ensure MongoDB is connected before handling API requests (for serverless cold starts)
+  app.use('/api', async (req, res, next) => {
+    if (mongoose.connection.readyState === 1) {
+      return next();
+    }
+    try {
+      await connectDB();
+      next();
+    } catch (err) {
+      next(err);
+    }
   });
 
   // REST API routes
@@ -68,11 +82,13 @@ function createApp() {
   return app;
 }
 
+const app = createApp();
+app.createApp = createApp;
+
 if (require.main === module) {
   const PORT = process.env.PORT || 5000;
   connectDB()
     .then(() => {
-      const app = createApp();
       app.listen(PORT, () => {
         console.log(`QUIZLY server running on http://localhost:${PORT}`);
       });
@@ -83,4 +99,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { createApp };
+module.exports = app;
